@@ -1,166 +1,228 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FaCode, FaRocket, FaLightbulb, FaGitAlt } from 'react-icons/fa';
-import HeroIllustration from './HeroIllustration.jsx';
+import { 
+  FaCode, 
+  FaServer, 
+  FaDatabase, 
+  FaWrench, 
+  FaCheck,
+  FaBullseye,
+  FaEdit,
+  FaBug,
+  FaRocket,
+  FaBriefcase,
+  FaTrophy
+} from 'react-icons/fa';
 import '../styles/About.css';
 
 function About() {
-  const highlights = [
-    {
-      icon: FaCode,
-      title: 'Clean Code',
-      description: 'Writing maintainable, scalable, and well-documented code'
-    },
-    {
-      icon: FaRocket,
-      title: 'Fast Performance',
-      description: 'Optimized applications that load quickly and run smoothly'
-    },
-    {
-      icon: FaLightbulb,
-      title: 'Problem Solving',
-      description: 'Creative solutions to complex technical challenges'
-    },
-    {
-      icon: FaGitAlt,
-      title: 'Version Control',
-      description: 'Proficient with Git and collaborative development workflows'
-    }
-  ];
-
-  const containerVariants = {
+  const staggerContainer = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.2
+      transition: { 
+        staggerChildren: 0.2,
+        delayChildren: 0.1
       }
     }
   };
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
+  const fadeUpVariant = {
+    hidden: { opacity: 0, y: 30 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } }
   };
 
+  const services = [
+    {
+      title: 'Frontend Development',
+      description: 'Building responsive and interactive user interfaces with modern technologies.',
+      icon: FaCode,
+      color: 'blue'
+    },
+    {
+      title: 'Backend Development',
+      description: 'Creating robust APIs and server-side logic with Node.js & Express.',
+      icon: FaServer,
+      color: 'green'
+    },
+    {
+      title: 'Database Management',
+      description: 'Designing and managing databases for secure and efficient data flow.',
+      icon: FaDatabase,
+      color: 'purple'
+    },
+    {
+      title: 'Tools & Others',
+      description: 'Using modern tools and workflows to build, test and deploy better.',
+      icon: FaWrench,
+      color: 'orange'
+    }
+  ];
+
+  const pipelineSteps = [
+    { num: '01', title: 'Understand', desc: 'Understand the problem clearly and define the right solution.', icon: FaBullseye, color: 'blue' },
+    { num: '02', title: 'Plan & Design', desc: 'Plan the structure and design clean, scalable architecture.', icon: FaEdit, color: 'green' },
+    { num: '03', title: 'Develop', desc: 'Write clean, efficient code and build powerful features.', icon: FaCode, color: 'purple' },
+    { num: '04', title: 'Test & Optimize', desc: 'Test thoroughly and optimize for performance and reliability.', icon: FaBug, color: 'pink' },
+    { num: '05', title: 'Deploy', desc: 'Deploy the application and ensure a smooth user experience.', icon: FaRocket, color: 'orange' }
+  ];
+
+  const stats = [
+    { metric: '2+', label: 'Years of Learning', sublabel: 'Started 2024', icon: FaCode, color: 'blue' },
+    { metric: '15+', label: 'Projects', sublabel: 'Production Ready', icon: FaBriefcase, color: 'purple' },
+    { metric: '200+', label: 'Hours of Coding', sublabel: 'And Counting', icon: FaRocket, color: 'green' },
+    { metric: '10+', label: 'Technologies', sublabel: 'Learned', icon: FaTrophy, color: 'orange' }
+  ];
 
   return (
-    <section id="about" className="relative z-10 overflow-hidden py-12 px-4 sm:py-16 md:py-20 lg:py-24">
-      <div className="max-w-6xl mx-auto">
+    <section id="about" className="about-section" aria-label="About Me">
+      <motion.div 
+        className="about-max-width"
+        variants={staggerContainer}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-100px" }}
+      >
+        
         {/* Header */}
-        <motion.div 
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -50 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: false, amount: 0.3 }}
-          className="text-center mb-20"
-        >
-          <div className="mb-6 inline-block">
-            <span className="px-4 py-2 rounded-full text-sm font-semibold uppercase tracking-widest text-cyan-300 border border-cyan-400/30 bg-cyan-400/10">
-              Who Am I
+        <motion.header variants={fadeUpVariant} className="text-center spacing-header">
+          <div className="spacing-intro inline-block">
+            <span className="section-pill">
+              WHO AM I
             </span>
           </div>
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 text-slate-100">
-            About Me
+          <h2 className="section-title spacing-intro">
+            About <span className="text-gradient">Me</span>
           </h2>
-          <p className="text-slate-400 text-base md:text-lg max-w-3xl mx-auto leading-relaxed">
-            I&apos;m a passionate mern-stack developer specializing in creating robust, 
-            scalable web applications with modern technologies and best practices.
+          <p className="secondary-text max-w-3xl mx-auto text-lg md:text-xl">
+            I'm a passionate MERN stack developer who loves turning ideas into powerful, scalable, and user-friendly web applications.
           </p>
-        </motion.div>
+        </motion.header>
 
-        {/* Main Content Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-20">
-          {/* Left: Visual Element */}
-          <motion.div 
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -50 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: false, amount: 0.3 }}
-            className="flex items-center justify-center"
-          >
-            <div className="about-gear-container relative w-80 h-80 md:w-96 md:h-96 flex items-center justify-center">
-              <HeroIllustration />
-            </div>
-          </motion.div>
+        {/* Main Container - Journey & What I Do */}
+        <motion.div variants={fadeUpVariant} className="glass-container depth-elevated p-8 md:p-12 spacing-journey">
+          <div className="about-grid-main">
+            
+            {/* Left Column: Journey */}
+            <article className="flex flex-col justify-center">
+              <h3 className="secondary-title blue-accent mb-8">My Journey</h3>
+              <div className="space-y-6 secondary-text text-lg mb-8">
+                <p>
+                  I enjoy building clean, efficient and scalable web applications that solve real-world problems.
+                </p>
+                <p>
+                  I constantly explore new technologies and strive to write better code every day.
+                </p>
+              </div>
 
-          {/* Right: Text Content */}
-          <motion.div 
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: 50 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: false, amount: 0.3 }}
-            className="flex flex-col justify-center space-y-8"
-          >
-            <div>
-              <h3 className="text-3xl font-bold text-slate-100 mb-3">
-                MERN Stack Developer
-              </h3>
-              <p className="text-cyan-300 font-semibold text-lg">
-                Building Modern Web Solutions
-              </p>
-            </div>
-
-            <div className="space-y-4 text-slate-300/90">
-              <p className="leading-relaxed">
-                I&apos;m a passionate mern-stack developer with expertise in modern web technologies. 
-                I specialize in creating robust APIs, scalable backend solutions, and intuitive frontend experiences.
-              </p>
-              <p className="leading-relaxed">
-                My focus is on writing clean, maintainable code and building applications that solve real-world problems. 
-                I love collaborating with teams and continuously learning new technologies.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap gap-2 pt-4">
-              <span className="px-3 py-1 rounded-full text-xs font-medium text-cyan-300 border border-cyan-400/40 bg-cyan-400/10 hover:bg-cyan-400/20 transition-colors">React.js</span>
-              <span className="px-3 py-1 rounded-full text-xs font-medium text-cyan-300 border border-cyan-400/40 bg-cyan-400/10 hover:bg-cyan-400/20 transition-colors">Node.js</span>
-              <span className="px-3 py-1 rounded-full text-xs font-medium text-cyan-300 border border-cyan-400/40 bg-cyan-400/10 hover:bg-cyan-400/20 transition-colors">MongoDB</span>
-              <span className="px-3 py-1 rounded-full text-xs font-medium text-cyan-300 border border-cyan-400/40 bg-cyan-400/10 hover:bg-cyan-400/20 transition-colors">Next.js</span>
-              <span className="px-3 py-1 rounded-full text-xs font-medium text-cyan-300 border border-cyan-400/40 bg-cyan-400/10 hover:bg-cyan-400/20 transition-colors">Tailwind CSS</span>
-            </div>
-          </motion.div>
-        </div>
-
-        {/* Highlights Section */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          exit="hidden"
-          variants={containerVariants}
-          viewport={{ once: false, amount: 0.2 }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-20"
-        >
-          {highlights.map((highlight, index) => {
-            const Icon = highlight.icon;
-            return (
-              <motion.div
-                key={index}
-                variants={itemVariants}
-                className="group"
-              >
-                <div className="h-full border border-slate-800/60 rounded-xl p-6 backdrop-blur-xl transition-all duration-300 hover:border-cyan-400/30 hover:shadow-[0_8px_32px_rgba(34,211,238,0.15)]">
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="p-2 bg-gradient-to-br from-cyan-400/20 to-blue-600/20 rounded-lg group-hover:from-cyan-400/30 group-hover:to-blue-600/30 transition-colors">
-                      <Icon className="text-cyan-400 text-lg" />
+              <ul className="space-y-5">
+                {[
+                  'Clean, maintainable & scalable code',
+                  'Modern UI with smooth interactions',
+                  'RESTful APIs & database management',
+                  'Performance optimized applications'
+                ].map((item, idx) => (
+                  <li key={idx} className="flex items-center gap-4 group">
+                    <div className="w-6 h-6 rounded-full bg-blue-light border-blue border flex items-center justify-center flex-shrink-0 group-hover:glow-blue transition-all duration-300">
+                      <FaCheck className="text-blue text-xs" />
                     </div>
-                    <h4 className="font-semibold text-slate-100 group-hover:text-cyan-300 transition-colors">
-                      {highlight.title}
-                    </h4>
-                  </div>
-                  <p className="text-sm text-slate-400 group-hover:text-slate-300 transition-colors">
-                    {highlight.description}
-                  </p>
-                </div>
-              </motion.div>
-            );
-          })}
+                    <span className="secondary-text group-hover:primary-text transition-colors duration-300">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+
+            {/* Right Column: What I Do */}
+            <aside>
+              <h3 className="secondary-title purple-accent mb-8">What I Do</h3>
+              <div className="about-grid-services">
+                {services.map((service, index) => {
+                  const Icon = service.icon;
+                  return (
+                    <article key={index} className={`service-card ${service.color}`}>
+                      <div className={`service-card-icon-wrapper border-${service.color} bg-${service.color}-light border`}>
+                        <Icon className={`service-card-icon text-${service.color}`} />
+                      </div>
+                      <h4 className="text-xl font-bold text-white mb-3 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-slate-400 transition-colors">
+                        {service.title}
+                      </h4>
+                      <p className="tertiary-text text-sm">
+                        {service.description}
+                      </p>
+                    </article>
+                  );
+                })}
+              </div>
+            </aside>
+
+          </div>
         </motion.div>
-      </div>
+
+        {/* My Approach Pipeline */}
+        <motion.div variants={fadeUpVariant} className="glass-container depth-elevated p-8 md:p-12 spacing-pipeline">
+          <header className="flex justify-center mb-16">
+            <h3 className="secondary-title">My Approach</h3>
+          </header>
+
+          <div className="relative">
+            {/* Animated Connector Line */}
+            <div className="pipeline-connector-container">
+               <div className="pipeline-connector-glow"></div>
+               <div className="pipeline-connector-arrow"></div>
+            </div>
+
+            <div className="about-grid-pipeline relative z-10">
+              {pipelineSteps.map((step, index) => {
+                const Icon = step.icon;
+                return (
+                  <article key={index} className={`pipeline-step ${step.color}`}>
+                    <div className="pipeline-circle">
+                      <Icon className="pipeline-icon" />
+                      <div className="pipeline-number">
+                        {step.num}
+                      </div>
+                    </div>
+                    <h4 className="text-lg font-bold text-white mb-2">
+                      {step.title}
+                    </h4>
+                    <p className="tertiary-text text-sm px-2">
+                      {step.desc}
+                    </p>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Statistics Section */}
+        <motion.div variants={fadeUpVariant} className="glass-container depth-recessed p-6 lg:p-8 spacing-stats">
+          <div className="about-grid-stats divide-x-0 lg:divide-x divide-white/10">
+            {stats.map((stat, index) => {
+              const Icon = stat.icon;
+              return (
+                <article key={index} className="stat-card">
+                  <div className={`stat-card-icon-wrapper bg-${stat.color}-light border-${stat.color} border`}>
+                    <Icon className={`text-2xl text-${stat.color} drop-shadow-[0_0_8px_currentColor]`} />
+                  </div>
+                  <div>
+                    <h4 className="stat-card-metric">
+                      {stat.metric}
+                    </h4>
+                    <p className="stat-card-label">
+                      {stat.label}
+                    </p>
+                    <p className="stat-card-sublabel">
+                      {stat.sublabel}
+                    </p>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </motion.div>
+
+      </motion.div>
     </section>
   );
 }
