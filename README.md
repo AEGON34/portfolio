@@ -8,7 +8,7 @@ A modern, responsive developer portfolio built with **React**, **Vite**, **Tailw
 
 > Deploy link goes here once hosted (e.g., Vercel / Netlify)
 
----
+---https://md-rejwan-portfolio.netlify.app/
 
 ## ✨ Features
 
